@@ -1,85 +1,353 @@
-// --- RIBO COOKIES BACKEND SERVER ---
-// To run this:
-// 1. Install Node.js
-// 2. Run: npm install express axios cors body-parser
-// 3. Run: node server.js
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ribo Cookies - The Golden Standard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
 
-const express = require('express');
-const axios = require('axios');
-const cors = require('cors');
-const bodyParser = require('body-parser');
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif; /* Luxury Serif Font */
+        }
 
-const app = express();
-app.use(cors()); // Allow your website to talk to this server
-app.use(bodyParser.json());
+        /* 4K LIQUID GOLD ANIMATION */
+        .bg-animate {
+            background: linear-gradient(-45deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            background-size: 400% 400%;
+            animation: gradient 10s ease infinite;
+        }
 
-// --- M-PESA CREDENTIALS ---
-// You get these from the Safaricom Developer Portal
-const consumerKey = "YOUR_CONSUMER_KEY"; 
-const consumerSecret = "YOUR_CONSUMER_SECRET";
-const shortCode = "174379"; // Test Shortcode
-const passkey = "bfb279f9aa9bdbcf158e97dd71a467cd2e0c893059b10f78e6b72ada1ed2c919"; // Test Passkey
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
 
-// 1. Generate Access Token (Authentication)
-const getAccessToken = async (req, res, next) => {
-    try {
-        const url = "https://sandbox.safaricom.co.ke/oauth/v1/generate?grant_type=client_credentials";
-        const auth = Buffer.from(`${consumerKey}:${consumerSecret}`).toString('base64');
+        /* Ultra Clear Glassmorphism */
+        .glass {
+            background: rgba(20, 20, 20, 0.6); /* Darker glass for contrast on gold */
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
 
-        const response = await axios.get(url, {
-            headers: { Authorization: `Basic ${auth}` }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy feel */
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+        }
+
+        /* Text Gradients for that "Drip" look */
+        .text-gold-gradient {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .verified-badge {
+            color: #1DA1F2;
+        }
+    </style>
+</head>
+<body class="bg-animate min-h-screen text-gray-900 overflow-x-hidden selection:bg-yellow-400 selection:text-black">
+
+    <nav class="fixed w-full z-50 transition-all duration-300 p-4">
+        <div class="glass max-w-7xl mx-auto px-6 py-4 flex justify-between items-center rounded-2xl">
+            <a href="#" class="text-3xl font-black text-white tracking-tighter">
+                RIBO<span class="text-yellow-400">.</span>
+            </a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#menu" class="text-gray-200 font-medium text-sm tracking-widest hover:text-yellow-400 transition uppercase">The Drop</a>
+                <a href="#reviews" class="text-gray-200 font-medium text-sm tracking-widest hover:text-yellow-400 transition uppercase">Vibe Check</a>
+                <a href="#contact" class="text-gray-200 font-medium text-sm tracking-widest hover:text-yellow-400 transition uppercase">Link Up</a>
+            </div>
+            <button onclick="document.getElementById('menu').scrollIntoView()" class="bg-gradient-to-r from-yellow-400 to-yellow-600 text-black px-8 py-2 rounded-full font-bold shadow-lg hover:shadow-yellow-500/50 transition transform hover:scale-105">
+                SECURE THE GOODS
+            </button>
+        </div>
+    </nav>
+
+    <section class="relative h-screen flex items-center justify-center text-center px-4 pt-20">
+        <div class="max-w-5xl mx-auto z-10">
+            <div class="inline-flex items-center gap-2 py-2 px-4 rounded-full bg-black/40 text-yellow-300 backdrop-blur-md border border-yellow-500/30 text-xs font-bold tracking-widest mb-6 animate-pulse">
+                <i class="fas fa-star"></i> OFFICIAL GATAKA LAUNCH
+            </div>
+            <h1 class="text-6xl md:text-9xl font-black text-white leading-tight mb-6 drop-shadow-2xl">
+                PURE <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 via-white to-yellow-200">LUXURY.</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-white font-light mb-10 max-w-2xl mx-auto leading-relaxed drop-shadow-md">
+                Main character energy in every bite. <br>Handcrafted by <span class="font-bold text-yellow-300">Ribo</span>.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="#menu" class="bg-black text-white text-lg font-bold py-4 px-12 rounded-full shadow-2xl hover:bg-gray-900 transition transform hover:-translate-y-1 border border-gray-700">
+                    See The Flavors
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="py-24 px-4 bg-black/5 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-5xl md:text-7xl font-black text-white text-center mb-4 drop-shadow-xl">THE LINEUP</h2>
+            <p class="text-white/80 text-center mb-16 text-xl">High quality. No skips.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                
+                <div class="glass-card p-3 rounded-[2rem] overflow-hidden flex flex-col h-full relative group">
+                    <div class="absolute top-6 right-6 z-10 bg-yellow-400 text-black font-bold py-1 px-3 rounded-full text-xs shadow-lg uppercase tracking-wide">
+                        Viral
+                    </div>
+                    <div class="relative h-80 overflow-hidden rounded-[1.5rem] mb-6">
+                        <img src="https://images.unsplash.com/photo-1618923850107-d1a234d7a73a?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700" alt="Chocolate Chip">
+                    </div>
+                    <div class="px-4 flex-grow">
+                        <h3 class="text-3xl font-black text-gray-900 mb-2 font-serif">The O.G.</h3>
+                        <p class="text-gray-600 font-medium mb-6">Classic Chocolate Chip. Melts in your mouth, not your hands. Pure nostalgia.</p>
+                    </div>
+                    <div class="flex items-center justify-between mt-auto px-4 pb-4">
+                        <span class="text-3xl font-black text-gray-900">Ksh 150</span>
+                        <button onclick="openPaymentModal('The O.G. (Choco Chip)', 150)" class="bg-black text-white px-6 py-3 rounded-xl font-bold hover:bg-yellow-500 hover:text-black transition shadow-lg">
+                            Cop It
+                        </button>
+                    </div>
+                </div>
+
+                <div class="glass-card p-3 rounded-[2rem] overflow-hidden flex flex-col h-full relative group">
+                    <div class="relative h-80 overflow-hidden rounded-[1.5rem] mb-6">
+                        <img src="https://images.unsplash.com/photo-1616166314840-75d1d6a69888?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700" alt="Oatmeal">
+                    </div>
+                    <div class="px-4 flex-grow">
+                        <h3 class="text-3xl font-black text-gray-900 mb-2 font-serif">Golden Hour</h3>
+                        <p class="text-gray-600 font-medium mb-6">Oatmeal Raisin but make it aesthetic. Cozy vibes only.</p>
+                    </div>
+                    <div class="flex items-center justify-between mt-auto px-4 pb-4">
+                        <span class="text-3xl font-black text-gray-900">Ksh 120</span>
+                        <button onclick="openPaymentModal('Golden Hour (Oatmeal)', 120)" class="bg-black text-white px-6 py-3 rounded-xl font-bold hover:bg-yellow-500 hover:text-black transition shadow-lg">
+                            Cop It
+                        </button>
+                    </div>
+                </div>
+
+                <div class="glass-card p-3 rounded-[2rem] overflow-hidden flex flex-col h-full relative group">
+                    <div class="relative h-80 overflow-hidden rounded-[1.5rem] mb-6">
+                        <img src="https://images.unsplash.com/photo-1619149666089-9b59cb724126?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700" alt="Red Velvet">
+                    </div>
+                    <div class="px-4 flex-grow">
+                        <h3 class="text-3xl font-black text-gray-900 mb-2 font-serif">Red Carpet</h3>
+                        <p class="text-gray-600 font-medium mb-6">Red Velvet & White Choc. It’s giving luxury. It’s giving expensive.</p>
+                    </div>
+                    <div class="flex items-center justify-between mt-auto px-4 pb-4">
+                        <span class="text-3xl font-black text-gray-900">Ksh 180</span>
+                        <button onclick="openPaymentModal('Red Carpet (Velvet)', 180)" class="bg-black text-white px-6 py-3 rounded-xl font-bold hover:bg-yellow-500 hover:text-black transition shadow-lg">
+                            Cop It
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" class="py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl md:text-6xl font-black text-white text-center mb-12 drop-shadow-lg">VIBE CHECK <span class="text-3xl">✨</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <div class="glass p-8 rounded-3xl text-white hover:scale-105 transition duration-300">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-yellow-400 rounded-full flex items-center justify-center text-black font-bold">K</div>
+                        <div>
+                            <p class="font-bold text-sm">Kevin M. <i class="fas fa-check-circle verified-badge"></i></p>
+                            <div class="text-yellow-400 text-xs">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-lg opacity-90 italic">"No cap, these are actually crazy. The Red Carpet one? Straight fire. 🔥"</p>
+                </div>
+
+                <div class="glass p-8 rounded-3xl text-white hover:scale-105 transition duration-300 transform md:-translate-y-4">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-pink-500 rounded-full flex items-center justify-center text-white font-bold">S</div>
+                        <div>
+                            <p class="font-bold text-sm">Stacy W. <i class="fas fa-check-circle verified-badge"></i></p>
+                            <div class="text-yellow-400 text-xs">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-lg opacity-90 italic">"I'm obsessed. Ribo don't miss! Best in Gataka fr fr. 💅🍪"</p>
+                </div>
+
+                <div class="glass p-8 rounded-3xl text-white hover:scale-105 transition duration-300">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold">B</div>
+                        <div>
+                            <p class="font-bold text-sm">Brian O. <i class="fas fa-check-circle verified-badge"></i></p>
+                            <div class="text-yellow-400 text-xs">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-lg opacity-90 italic">"10/10 would recommend. Delivery was fast too. Gataka wasn't ready! 🚀"</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 px-4">
+        <div class="max-w-4xl mx-auto glass p-8 md:p-12 text-center text-white border border-yellow-500/30">
+            <h2 class="text-4xl md:text-5xl font-black mb-8 font-serif">LINK UP</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+                
+                <div class="bg-black/40 p-6 rounded-2xl backdrop-blur-sm hover:bg-black/60 transition border border-white/5">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-white text-black rounded-full flex items-center justify-center text-xl mr-4 shadow-lg">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">M-Pesa / Call</h3>
+                    </div>
+                    <p class="text-xl font-semibold font-mono">+254 145 540 51</p>
+                </div>
+
+                <div class="bg-black/40 p-6 rounded-2xl backdrop-blur-sm hover:bg-black/60 transition border border-white/5">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-white text-black rounded-full flex items-center justify-center text-xl mr-4 shadow-lg">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Email</h3>
+                    </div>
+                    <a href="mailto:realestribo@gmail.com" class="text-lg font-semibold break-words hover:text-yellow-300">
+                        realestribo@gmail.com
+                    </a>
+                </div>
+            </div>
+            
+            <div class="mt-12">
+                <p class="text-lg opacity-80">📍 Gataka Center, Kenya.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black text-white py-10 text-center border-t border-white/10">
+        <h3 class="text-2xl font-black mb-2 text-yellow-500">RIBO.</h3>
+        <p class="text-gray-500 text-sm">© 2023. Don't bite the code.</p>
+    </footer>
+
+    <div id="paymentModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/90 backdrop-blur-md p-4 transition-opacity">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden transform transition-all scale-100">
+            
+            <div class="bg-gray-900 p-6 text-white text-center relative">
+                <button onclick="closeModal()" class="absolute top-4 right-4 text-white hover:text-gray-400 text-2xl">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h3 class="text-2xl font-bold">SECURE CHECKOUT</h3>
+                <div class="flex justify-center gap-2 mt-2">
+                    <span class="text-xs bg-green-500 text-black font-bold px-2 py-0.5 rounded">M-PESA SECURE</span>
+                </div>
+            </div>
+
+            <div class="p-8">
+                <div class="flex justify-between items-end border-b pb-4 mb-6">
+                    <div>
+                        <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">You're getting</p>
+                        <p id="modalItem" class="text-lg font-bold text-gray-800">Cookie</p>
+                    </div>
+                    <p id="modalPrice" class="text-3xl font-black text-gray-900">Ksh 0</p>
+                </div>
+
+                <div id="inputStep">
+                    <label class="block text-gray-600 font-bold mb-2 text-sm">M-Pesa Number</label>
+                    <div class="relative mb-6">
+                        <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gray-400">
+                            <i class="fas fa-mobile-alt text-lg"></i>
+                        </span>
+                        <input type="tel" id="phoneInput" placeholder="07XX XXX XXX" class="w-full bg-gray-50 border border-gray-200 rounded-xl py-4 pl-12 pr-4 text-lg font-semibold focus:outline-none focus:border-black focus:ring-2 focus:ring-gray-200 transition-all">
+                    </div>
+                    
+                    <button onclick="initiateSTKPush()" class="w-full bg-black hover:bg-gray-800 text-white font-bold py-4 rounded-xl shadow-lg transition transform active:scale-95 flex justify-center items-center gap-2">
+                        <span>PAY NOW</span>
+                        <i class="fas fa-lock"></i>
+                    </button>
+                </div>
+
+                <div id="loadingStep" class="hidden text-center py-8">
+                    <div class="animate-spin rounded-full h-16 w-16 border-4 border-gray-200 border-t-black mx-auto mb-6"></div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-2">Check your phone...</h4>
+                    <p class="text-gray-500">Enter your PIN to complete the drip.</p>
+                </div>
+
+                <div id="successStep" class="hidden text-center py-6">
+                    <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6 text-4xl shadow-inner">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-gray-800 mb-2">Paid!</h4>
+                    <p class="text-gray-500 mb-8">We got you. Delivery starts now.</p>
+                    <button onclick="closeModal()" class="bg-black text-white px-8 py-3 rounded-full font-bold hover:bg-gray-800 transition">Done</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('paymentModal');
+        const inputStep = document.getElementById('inputStep');
+        const loadingStep = document.getElementById('loadingStep');
+        const successStep = document.getElementById('successStep');
+        let currentPrice = 0;
+
+        function openPaymentModal(item, price) {
+            document.getElementById('modalItem').innerText = item;
+            document.getElementById('modalPrice').innerText = `Ksh ${price}`;
+            currentPrice = price;
+            inputStep.classList.remove('hidden');
+            loadingStep.classList.add('hidden');
+            successStep.classList.add('hidden');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function initiateSTKPush() {
+            const phone = document.getElementById('phoneInput').value;
+            if (phone.length < 10) {
+                alert("Enter a valid number fam.");
+                return;
+            }
+            inputStep.classList.add('hidden');
+            loadingStep.classList.remove('hidden');
+            console.log(`Simulating payment to ${phone} for Ksh ${currentPrice}`);
+            setTimeout(() => {
+                loadingStep.classList.add('hidden');
+                successStep.classList.remove('hidden');
+            }, 3000);
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
         });
-
-        req.accessToken = response.data.access_token;
-        next();
-    } catch (error) {
-        console.error("Access Token Error", error);
-        res.status(401).send({ message: "Authentication Failed" });
-    }
-};
-
-// 2. STK Push Endpoint (This is what the website calls)
-app.post('/stkpush', getAccessToken, async (req, res) => {
-    const { phone, amount } = req.body;
-    
-    // Format phone number (Remove 0, add 254)
-    const formattedPhone = phone.startsWith("0") ? "254" + phone.slice(1) : phone;
-
-    // Generate Timestamp
-    const date = new Date();
-    const timestamp = date.toISOString().replace(/[^0-9]/g, '').slice(0, 14);
-    
-    // Generate Password
-    const password = Buffer.from(`${shortCode}${passkey}${timestamp}`).toString('base64');
-
-    const url = "https://sandbox.safaricom.co.ke/mpesa/stkpush/v1/processrequest";
-    
-    const payload = {
-        "BusinessShortCode": shortCode,
-        "Password": password,
-        "Timestamp": timestamp,
-        "TransactionType": "CustomerPayBillOnline",
-        "Amount": amount,
-        "PartyA": formattedPhone, // Customer Phone
-        "PartyB": shortCode,      // Business Shortcode
-        "PhoneNumber": formattedPhone,
-        "CallBackURL": "https://mydomain.com/callback", // Where Safaricom sends the receipt
-        "AccountReference": "RiboCookies",
-        "TransactionDesc": "Payment for Cookies"
-    };
-
-    try {
-        const response = await axios.post(url, payload, {
-            headers: { Authorization: `Bearer ${req.accessToken}` }
-        });
-        res.status(200).json(response.data);
-    } catch (error) {
-        console.error("STK Push Error", error.response.data);
-        res.status(500).json({ error: error.message });
-    }
-});
-
-const PORT = 3000;
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-});
+    </script>
+</body>
+</html>
